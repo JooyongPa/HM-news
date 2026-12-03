@@ -18,12 +18,14 @@ header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px
 .hb.go{color:#fff;background:var(--teal);border-color:var(--teal)}
 main{max-width:1400px;margin:0 auto;padding:16px 20px 28px}
 .lede{margin:0 0 12px;font-size:14px;color:var(--soft);line-height:1.6}
-.stage{position:relative;width:100%;aspect-ratio:1652/897;container-type:size;background:#f4f3ef;border:1px solid var(--line);border-radius:14px;overflow:hidden;--ch:11cqh}
+.stage{position:relative;width:100%;aspect-ratio:1652/897;container-type:size;background:#f4f3ef;border:1px solid var(--line);border-radius:14px;overflow:hidden;--chb:11cqh}
 .fl{position:absolute;inset:0;background-size:100% 100%;pointer-events:none;transition:filter 1.5s}.fl.base{z-index:0}.fl.occ{z-index:3}
 .stage.night .fl{filter:brightness(.87) saturate(.85)}
 .modebar{position:absolute;left:10px;top:8px;z-index:6;background:rgba(255,253,247,.95);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;display:none}
 .who{position:absolute;transform:translate(-50%,-100%);z-index:4;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:opacity .6s}
 .who.behind{z-index:2}
+.who{--ch:calc(var(--chb) * var(--k,1))}  /* 빌딩과 같은 크기·배율(12/3) */
+#v-agy{--k:.86}#v-bucky{--k:.97}#v-codex{--k:1.02}#v-gompapa{--k:1.08}#v-hedi{--k:.94}#v-jooyongpa{--k:1.08}#v-junior_1{--k:1.03}#v-junior_2{--k:.99}#v-junior_3{--k:.98}#v-keul{--k:.91}#v-kkoki{--k:1.08}#v-loop{--k:1}#v-rabbit{--k:1.08}#v-rocky{--k:1.07}#v-turtle{--k:.99}
 .who img{height:var(--ch);width:auto;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.22));animation:bob 2.6s ease-in-out infinite}
 .who:nth-child(odd) img{animation-delay:-1.3s}
 .who .tag{margin-top:2px;background:rgba(255,253,247,.95);border:1px solid var(--line);border-radius:8px;padding:1px 7px;font-size:clamp(9px,1.1cqh,12px);font-weight:700;white-space:nowrap}
@@ -78,7 +80,7 @@ footer a{color:var(--soft)}
   <ul>
     <li>크루를 누르면 인사하고, 평소 이 시간에 하는 일을 알려 줍니다.</li>
     <li>크루들은 한국 시각 근무표대로 출근·퇴근해요. 퇴근한 자리에는 💤가 떠 있습니다.</li>
-    <li>가끔 복도를 지나 라운지나 회의실에 다녀오고, 낮 12시~1시엔 점심을 먹으러 모입니다 🍙</li>
+    <li>가끔 복도를 지나 라운지나 회의실에 다녀오고, 낮 12시~1시 점심시간엔 한 명씩 라운지에서 커피를 타 가요 ☕</li>
     <li>위쪽 "오늘 신문 보기"로 우리 신문을 볼 수 있어요. 아래 크루 카드로 전체 크루를 볼 수 있습니다.</li>
     <li>🔊 버튼으로 효과음을 끌 수 있습니다.</li>
     <li>크루의 출근·퇴근과 있는 방은 실제 사무실을 몇 분(길면 5분쯤) 늦게 따라가요. 말풍선의 하는 일은 평소 일과표예요. (사무실 컴퓨터가 쉬는 동안엔 일과표대로 움직여요)</li>
@@ -89,7 +91,7 @@ footer a{color:var(--soft)}
 const D = {"crop": [0.6, 4.2, 99.4, 99.6], "seats": {"jooyongpa": [86.2, 64.3], "hedi": [27.1, 55.9], "kkoki": [32.3, 59.4], "loop": [76.7, 56.6], "rocky": [43.6, 65.1], "turtle": [72.8, 87.6], "bucky": [51.7, 72.9], "keul": [54.6, 36.9], "rabbit": [27.6, 26.3], "gompapa": [63, 81.5], "codex": [39.3, 28.8], "agy": [44.4, 30.6], "junior_1": [9.6, 41.8], "junior_2": [16.3, 44.6], "junior_3": [19.3, 41.2]}, "behind": ["rabbit", "jooyongpa", "codex", "agy", "keul"], "occ": [[[24.0, 19.3], [24.9, 16.8], [25.3, 18.3], [26.1, 21.1], [27.6, 22.2], [29.0, 23.2], [29.4, 23.9], [29.4, 28.7], [28.5, 30.0], [27.0, 29.2], [25.3, 28.0], [24.2, 26.4], [24.0, 24.6]], [[81.6, 59.0], [84.2, 58.0], [85.0, 58.3], [85.0, 60.9], [87.6, 60.9], [87.6, 58.5], [89.7, 60.9], [90.2, 63.1], [90.0, 66.9], [88.9, 68.2], [86.6, 68.4], [84.2, 67.3], [82.4, 65.6], [81.7, 63.9], [81.5, 60.5]], [[38.3, 27.2], [39.0, 25.9], [45.2, 29.1], [45.8, 29.9], [44.3, 31.2], [38.9, 30.1]], [[51.4, 33.9], [60.0, 36.1], [59.9, 36.6], [58.4, 40.4], [51.8, 37.3]]], "staff": [{"ids": ["jooyongpa"], "name": "주용파님", "role": "논설 · 앵커", "desc": "매일 사설 주용파의 한마디 · 1분 브리핑"}, {"ids": ["gompapa"], "name": "곰파파님", "role": "고문 · 주말 편지", "desc": "토요일 이번 주도 수고했어 · 곰파파의 한마디"}, {"ids": ["keul"], "name": "클님", "role": "총괄 관제", "desc": "스튜디오 전체 살피기"}, {"ids": ["turtle"], "name": "터틀님", "role": "편집 담당", "desc": "새벽 기사 고르기<br>원문 대조 교열"}, {"ids": ["loop"], "name": "루프님", "role": "SNS 크루", "desc": "스레드 이야기꾼"}, {"ids": ["kkoki"], "name": "꼬끼님", "role": "발행 알림", "desc": "신문 나가면 종 울리기"}, {"ids": ["hedi"], "name": "헤디님", "role": "메일 매니저", "desc": "독자 메일 살피기"}, {"ids": ["codex"], "name": "지피님", "role": "GPT 크루", "desc": "교차검증 · 이미지"}, {"ids": ["agy"], "name": "제미·니니님", "role": "Gemini 크루", "desc": "교차검증 · 이미지<br>구글 드라이브 관리"}, {"ids": ["rocky"], "name": "록키님", "role": "Grok 크루", "desc": "영상 · 곰파파 주말 영상"}, {"ids": ["rabbit"], "name": "바니님", "role": "비서실장", "desc": "아침 보고서 · 결재함"}, {"ids": ["bucky"], "name": "버키님", "role": "자동화 정비", "desc": "매일 자동화 점검"}, {"ids": ["junior_1"], "name": "햄쥐1님", "role": "신입 크루", "desc": "신문 · 업로드 재료 돕기"}, {"ids": ["junior_2"], "name": "햄쥐2님", "role": "신입 크루", "desc": "기술 · 파일 손보기"}, {"ids": ["junior_3"], "name": "햄쥐3님", "role": "신입 크루", "desc": "조사 · 정리 · 글 초안"}], "shifts": {"jooyongpa": {"start": 6.0, "end": 16.0, "days": [1, 2, 3, 4, 5, 6], "sat": [6.0, 13.0]}, "hedi": {"start": 9.0, "end": 17.0, "days": [1, 2, 3, 4, 5, 6]}, "gompapa": {"start": 9.0, "end": 17.0, "days": [1, 2, 3, 4, 5, 6]}, "bucky": {"start": 9.0, "end": 17.0, "days": [1, 2, 3, 4, 5, 6]}, "kkoki": {"start": 6.0, "end": 14.0, "days": [1, 2, 3, 4, 5, 6]}, "rabbit": {"start": 8.5, "end": 17.5, "days": [1, 2, 3, 4, 5, 6]}, "turtle": {"start": 5.5, "end": 12.5, "days": [1, 2, 3, 4, 5, 6]}, "junior_1": {"start": 9.0, "end": 18.0, "days": [1, 2, 3, 4, 5, 6]}, "junior_2": {"start": 9.0, "end": 18.0, "days": [1, 2, 3, 4, 5, 6]}, "junior_3": {"start": 9.0, "end": 18.0, "days": [1, 2, 3, 4, 5, 6]}, "loop": {"start": 8.0, "end": 23.0, "days": [0, 1, 2, 3, 4, 5, 6]}}, "path": [[23.5, 40.5], [27.5, 37], [32, 39.6], [37, 42.6], [42.5, 45.6], [48, 49], [53.5, 52.2], [59, 55.5], [64.5, 58.8], [70, 61.8], [76, 63.5]], "lunch": [[9.6, 41.8], [16.3, 44.6], [19.3, 41.2], [13, 45.5], [58.9, 38.6, 1], [53.5, 43], [56.5, 44.6], [59.3, 46.3], [50.6, 37.2], [61.2, 42.5]], "spots": {"ceo": [[70, 50]], "door": [[62.5, 56.3], [66.5, 58.5], [58.5, 53.6], [70.5, 60.5]], "front": [[66.5, 58.5], [62.5, 56.3], [70.5, 60.5], [58.5, 53.6]], "onair": [[80, 74], [84, 76]], "dev": [[53, 73.5], [56.5, 71]], "advisor": [[63, 81.5]], "meeting": [[53.5, 43], [56.5, 44.6], [59.3, 46.3]], "news": [[28.2, 56.6], [32.9, 58.8], [36.5, 55.5]], "lobby": [[31, 31.5], [33.5, 33]], "booth": [[39.3, 28.8], [44.4, 30.6]], "music": [[44, 63.5], [47, 65.5]], "corridor": [[37, 42.6], [48, 49], [59, 55.5], [32, 39.6], [53.5, 52.2]], "studio": [[44, 63.5], [51.5, 76], [74, 88], [47, 66]], "lounge": [[9.6, 41.8], [16.3, 44.6], [19.3, 41.2], [13, 45.5]]}, "meet": [[58.9, 38.6, 1], [50.6, 37.2], [53.5, 43], [56.5, 44.6], [59.3, 46.3], [61.2, 42.5], [55, 51.5]], "meetwho": ["jooyongpa", "hedi", "kkoki", "bucky", "gompapa", "rabbit", "turtle"], "labels": {"ceo": "대표실", "door": "대표실 앞", "front": "대표실 앞", "onair": "ON AIR 스튜디오", "dev": "개발실", "advisor": "고문실", "meeting": "회의실", "news": "편집국", "lobby": "로비", "booth": "AI 협업실", "music": "녹음실", "corridor": "복도", "studio": "작업실", "lounge": "라운지"}};
 const stage = document.getElementById('stage');
 const C = D.crop, P = ([x,y]) => [(x-C[0])/(C[2]-C[0])*100, (y-C[1])/(C[3]-C[1])*100];
-stage.style.setProperty('--ch', (10.5*100/(C[3]-C[1])).toFixed(2)+'cqh');
+stage.style.setProperty('--chb', (8.5*100/(C[3]-C[1])).toFixed(2)+'cqh');   /* 빌딩과 같게 10.5→8.5(12/3) */
 const FLOOR='assets/floor.jpg';
 const base=document.createElement('div'); base.className='fl base'; base.style.backgroundImage=`url(${FLOOR})`; stage.appendChild(base);
 D.occ.forEach(poly=>{const o=document.createElement('div'); o.className='fl occ'; o.style.backgroundImage=`url(${FLOOR})`;
@@ -122,7 +124,7 @@ function act(id, t){
   const h=hr(t), sat=t.getDay()===6;
   if(meetNow() && D.meetwho.includes(id)) return '회의 중 📣';
   if(away(id)) return D.labels[away(id)]+'에 와 있어요';
-  if(lunchNow(t) && !EXTERNAL.has(id) && id!=='keul') return '점심 먹는 중 🍙';
+  if(lunchNow(t) && !EXTERNAL.has(id) && id!=='keul') return trip[id]&&trip[id].coffee&&trip[id].until>Date.now() ? '라운지에서 커피 타는 중 ☕' : '점심시간 · 자리에서 쉬는 중';
   switch(id){
     case 'jooyongpa': return sat ? (h<12?'주말판 준비 중':'주말판 나갔어요') : (h<7?'오늘 1분 브리핑 준비 중':h<9?'오늘 신문 사설 다시 읽는 중':'내일 뉴스 살피는 중');
     case 'turtle': return h<6.3?'새벽 기사 고르는 중':h<7?'원문 대조 교열 중':'기사 후보 정리 중';
@@ -197,14 +199,13 @@ function draw(){
     }
     if(z) z.remove(); n++;
     if(!el){ el=document.createElement('div'); el.id='v-'+p.id;
-      el.innerHTML=`<div class="bub"></div><span class="mood">🍙</span><img src="assets/${p.id}.png" alt="${p.name}"><div class="tag">${p.name}</div>`;
+      el.innerHTML=`<div class="bub"></div><span class="mood">☕</span><img src="assets/${p.id}.png" alt="${p.name}"><div class="tag">${p.name}</div>`;
       el.onclick=()=>{ show(p); talk(p, HELLO[p.id][(el._c=(el._c||0)+1)%2]); sound(p.id); }; stage.appendChild(el); }
     let pt = seat, atSeat = true;
     if(meetNow() && D.meetwho.includes(p.id)){ const g=D.meet[mi++ % D.meet.length]; pt=[g[0],g[1]]; atSeat=false; }
     else if(away(p.id)){ const r=away(p.id), sp=D.spots[r]; pt=sp[(ri[r]=(ri[r]||0)+1) % sp.length].slice(0,2); atSeat=false; }
-    else if(lunch && !EXTERNAL.has(p.id) && p.id!=='keul'){ const g=D.lunch[li++ % D.lunch.length]; pt=[g[0],g[1]]; atSeat=false; }
     else if(trip[p.id] && trip[p.id].until > Date.now()){ pt = trip[p.id].pt; atSeat=false; }
-    el.className = 'who' + (p.id==='loop' ? ' float' : '') + (atSeat && BEHIND.has(p.id) ? ' behind' : '') + (lunch&&!atSeat?' lunch':'') + (sel===p.id?' sel':'') + (el.classList.contains('talk')?' talk':'');
+    el.className = 'who' + (p.id==='loop' ? ' float' : '') + (atSeat && BEHIND.has(p.id) ? ' behind' : '') + (trip[p.id]&&trip[p.id].coffee&&!atSeat?' lunch':'') + (sel===p.id?' sel':'') + (el.classList.contains('talk')?' talk':'');
     moveTo(el, pt);
   });
   document.getElementById('cnt').textContent = `지금 ${n}명 근무 중`;
@@ -220,6 +221,14 @@ function show(p){
     <div class="r">${p.staff.role}</div><div class="d">${p.staff.desc}</div>${on?`<div class="q">지금: ${act(p.id,t)}</div>`:''}</div>`;
   draw();
 }
+/* 점심(12~13시): 다 같이 모이지 않고 30초마다 한 명씩 라운지에서 커피 타고 자리로(빌딩과 같게, 12/3) */
+setInterval(()=>{
+  const t=kst(); if(!lunchNow(t)) return;
+  const c=PEOPLE.filter(p=>onDuty(p.id,t) && !EXTERNAL.has(p.id) && !/^junior_/.test(p.id) && p.id!=='keul' && !(trip[p.id]&&trip[p.id].until>Date.now()));
+  if(!c.length) return; const p=c[Math.floor(Math.random()*c.length)], sp=D.spots.lounge;
+  trip[p.id]={pt: sp[Math.floor(Math.random()*sp.length)].slice(0,2), until: Date.now()+28000, coffee:true};
+  draw(); setTimeout(draw, 28600);
+}, 30000);
 /* 가끔 한 명씩 복도를 지나 라운지·회의실에 다녀옴 / 햄쥐는 어슬렁 */
 const TRIP = ['lounge','meeting','corridor'];
 setInterval(()=>{
