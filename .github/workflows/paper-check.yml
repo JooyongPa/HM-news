@@ -1,0 +1,52 @@
+# 신문 발행 바깥 확인 (2026-11-30 Jimmy "A·B 시작")
+# 아이맥이 꺼지거나 인터넷이 끊기면 아이맥 안의 경고(슬랙·관제봇)도 같이 멈춘다 → 아이맥 밖(깃허브)에서 확인.
+# 평일 07:30 · 토요일 12:30(한국 시각)에 오늘 호(/p/날짜/)가 올라왔는지 보고, 없으면 이슈를 열어 Jimmy 메일로 알림.
+# 비밀값 없음(깃허브 기본 토큰만). 깃허브 예약은 10~20분 늦게 돌 수 있다. 일요일은 휴간이라 안 봄.
+name: 신문 발행 확인
+on:
+  schedule:
+    - cron: "30 22 * * 0-4"   # 한국 월~금 07:30
+    - cron: "30 3 * * 6"      # 한국 토 12:30
+  workflow_dispatch: {}
+  push:                       # 처음 한 번 시험(일부러 없는 날짜로 이슈가 열리는지) — 시험 뒤 지움
+    paths: [".github/workflows/paper-check.yml"]
+permissions:
+  issues: write
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 오늘 신문이 올라왔나
+        id: look
+        run: |
+          D=$(TZ=Asia/Seoul date +%F)
+          if [ "${{ github.event_name }}" = "push" ]; then D=1999-01-01; fi   # 시험용
+          echo "date=$D" >> "$GITHUB_OUTPUT"
+          N=6; [ "${{ github.event_name }}" = "push" ] && N=1
+          for i in $(seq 1 $N); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://hm-news.vercel.app/p/$D/?check=$RANDOM")
+            echo "시도 $i: $code"
+            if [ "$code" = "200" ]; then echo "오늘($D) 신문 정상"; exit 0; fi
+            sleep 120
+          done
+          echo "::error::오늘($D) 신문이 아직 올라오지 않았어요"
+          exit 1
+      - name: 안 올라왔으면 이슈로 알림
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          D: ${{ steps.look.outputs.date }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "${{ github.event_name == 'push' && '[시험] ' || '' }}⚠️ 오늘($D) 신문이 아직 안 올라왔어요" \
+            --body "깃허브에서 확인해 보니 https://hm-news.vercel.app/p/$D/ 가 아직 열리지 않습니다.
+          아이맥이 꺼졌거나, 잠들었거나, 인터넷이 끊겼을 수 있어요.
+
+          확인할 것
+          1. 아이맥이 켜져 있는지, 인터넷이 되는지
+          2. 슬랙에 주용파님·꼬끼님 경고가 왔는지
+          3. 아이맥 Claude Code 기획실에 '오늘 신문 확인해 줘'
+
+          (자동 확인 · 신문 발행 확인 워크플로)"
