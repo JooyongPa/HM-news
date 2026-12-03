@@ -8,8 +8,6 @@ on:
     - cron: "30 22 * * 0-4"   # 한국 월~금 07:30
     - cron: "30 3 * * 6"      # 한국 토 12:30
   workflow_dispatch: {}
-  push:                       # 처음 한 번 시험(일부러 없는 날짜로 이슈가 열리는지) — 시험 뒤 지움
-    paths: [".github/workflows/paper-check.yml"]
 permissions:
   issues: write
   contents: read
@@ -22,10 +20,8 @@ jobs:
         id: look
         run: |
           D=$(TZ=Asia/Seoul date +%F)
-          if [ "${{ github.event_name }}" = "push" ]; then D=1999-01-01; fi   # 시험용
           echo "date=$D" >> "$GITHUB_OUTPUT"
-          N=6; [ "${{ github.event_name }}" = "push" ] && N=1
-          for i in $(seq 1 $N); do
+          for i in 1 2 3 4 5 6; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "https://hm-news.vercel.app/p/$D/?check=$RANDOM")
             echo "시도 $i: $code"
             if [ "$code" = "200" ]; then echo "오늘($D) 신문 정상"; exit 0; fi
@@ -40,7 +36,7 @@ jobs:
           D: ${{ steps.look.outputs.date }}
         run: |
           gh issue create --repo "$GITHUB_REPOSITORY" \
-            --title "${{ github.event_name == 'push' && '[시험] ' || '' }}⚠️ 오늘($D) 신문이 아직 안 올라왔어요" \
+            --title "⚠️ 오늘($D) 신문이 아직 안 올라왔어요" \
             --body "깃허브에서 확인해 보니 https://hm-news.vercel.app/p/$D/ 가 아직 열리지 않습니다.
           아이맥이 꺼졌거나, 잠들었거나, 인터넷이 끊겼을 수 있어요.
 
